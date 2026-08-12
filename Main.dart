@@ -29,7 +29,7 @@ void main() {
         break;
 
       case "4":
-        // Eliminar libro
+        eliminarLibro(libros);
         break;
 
       case "5":
@@ -148,6 +148,33 @@ void actualizarLibro(List<Map<String, dynamic>> libros) {
     libros[indice]['anio'] = anio;
 
     print("Libro actualizado correctamente.");
+  } else {
+    print("Índice no válido.");
+  }
+}
+
+void eliminarLibro(List<Map<String, dynamic>> libros) {
+  if (libros.length == 0) {
+    print("No hay libros registrados.");
+    return;
+  }
+
+  listarLibros(libros);
+
+  print("Ingrese el índice del libro a eliminar:");
+  String entradaIndice = stdin.readLineSync()!;
+  int? indice = int.tryParse(entradaIndice);
+
+  while (indice == null) {
+    print("El índice debe ser un número.");
+    print("Ingrese el índice del libro a eliminar:");
+    entradaIndice = stdin.readLineSync()!;
+    indice = int.tryParse(entradaIndice);
+  }
+
+  if (indice >= 0 && indice < libros.length) {
+    libros.removeAt(indice);
+    print("Libro eliminado correctamente.");
   } else {
     print("Índice no válido.");
   }
